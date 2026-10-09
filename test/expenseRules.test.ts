@@ -67,6 +67,22 @@ describe('income vs expense vs transfer', () => {
   it('ignores rows with no origin at all', () => {
     expect(isExpense(tx({ origin: '', destination: 'Credit Card Juliana' }))).toBe(false)
   })
+
+  it('does not count an automatic-investment redemption as income', () => {
+    // Itaú sweeps idle balance into "Aplic Aut Mais" and redeems it to cover
+    // debits; the feed only imports the redemption leg, so it is the salary
+    // coming back, not new money.
+    for (const description of ['Resgate RES APLIC AUT MAIS', 'Entrada RES APLIC AUT MAIS AP']) {
+      const row = tx({ destination: 'Bank Account Gabriel', description, amount: 7434.76 })
+      expect(isIncome(row)).toBe(false)
+      expect(isTransfer(row)).toBe(true)
+    }
+  })
+
+  it('still counts the automatic-investment yield as income', () => {
+    const yieldRow = tx({ destination: 'Bank Account Gabriel', description: 'Rendimentos REND PAGO APLIC AUT MAIS', amount: 0.02 })
+    expect(isIncome(yieldRow)).toBe(true)
+  })
 })
 
 describe('spending categories', () => {

@@ -50,6 +50,14 @@ describe('movementSince', () => {
     expect(movementSince(txs, ACCOUNT, '2026-08-01')).toBe(-100)
   })
 
+  it('ignores automatic-investment redemptions, whose application leg is never imported', () => {
+    const txs = [
+      tx({ date: '2026-10-08', origin: ACCOUNT, destination: 'Financing', amount: 1547.37 }),
+      tx({ date: '2026-10-09', destination: ACCOUNT, description: 'Resgate RES APLIC AUT MAIS', amount: 1547.35 }),
+    ]
+    expect(movementSince(txs, ACCOUNT, '2026-10-01')).toBe(-1547.37)
+  })
+
   it('matches the account exactly, not by substring', () => {
     const txs = [
       tx({ date: '2026-08-02', destination: 'Bank Account Gabriel Reserva', amount: 700 }),

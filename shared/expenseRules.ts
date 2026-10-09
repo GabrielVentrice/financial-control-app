@@ -40,9 +40,21 @@ export function isCreditCard(value: string | null | undefined): boolean {
   return norm(value).includes('credit card')
 }
 
+/**
+ * Itaú's "Aplic Aut Mais" sweeps idle balance into an investment and redeems it
+ * back whenever a debit needs cover. The bank feed only carries the redemption
+ * leg, so counting it as income adds the salary a second time.
+ */
+const AUTO_INVESTMENT_REDEMPTION = /\bres aplic aut\b/
+
+/** A redemption from the automatic investment: your own money coming back, not income. */
+export function isAutoInvestmentRedemption(t: Transaction): boolean {
+  return AUTO_INVESTMENT_REDEMPTION.test(norm(t.description))
+}
+
 /** Money landing in one of your accounts. */
 export function isIncome(t: Transaction): boolean {
-  return norm(t.destination).includes('bank account')
+  return norm(t.destination).includes('bank account') && !isAutoInvestmentRedemption(t)
 }
 
 /**

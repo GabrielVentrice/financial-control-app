@@ -1,6 +1,6 @@
 import type { Transaction } from '~/types/transaction'
 import { currentMonthKey, monthKeyOf, monthKeyToIdx, idxToMonthKey } from './dates'
-import { isExcludedDescription, isCreditCard } from './expenseRules'
+import { isExcludedDescription, isCreditCard, isAutoInvestmentRedemption } from './expenseRules'
 import { parseInstallment } from './installments'
 
 /**
@@ -33,7 +33,7 @@ export function movementSince(
 
   for (const t of transactions) {
     if (t.date <= anchorDate) continue
-    if (t.destination === account) inflow += t.amount
+    if (t.destination === account && !isAutoInvestmentRedemption(t)) inflow += t.amount
     if (t.origin === account && !isExcludedDescription(t)) outflow += t.amount
   }
 
@@ -96,7 +96,7 @@ export function cashflowMedian(
     if (key < startKey || key >= refKey) continue
 
     const bucket = byMonth.get(key) || { income: 0, outflow: 0 }
-    if (t.destination === account) bucket.income += t.amount
+    if (t.destination === account && !isAutoInvestmentRedemption(t)) bucket.income += t.amount
     if (t.origin === account && !isExcludedDescription(t)) bucket.outflow += t.amount
     byMonth.set(key, bucket)
   }
