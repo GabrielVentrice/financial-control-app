@@ -66,8 +66,8 @@ const num = (v: unknown): number => Number(v ?? 0)
  *
  * Three lines from the plan are deliberately absent.
  *
- * `Rent` because the R$ 4.000 is a target for *after* the move: seeding it now
- * would credit R$ 4.000 of headroom every month against a bill that does not
+ * `Rent` because the R$ 5.000 is a target for *after* the move: seeding it now
+ * would credit R$ 5.000 of headroom every month against a bill that does not
  * exist yet, and the one number the screen must never overstate is how much is
  * left to spend. The commitment still lives in MOVE_PLAN.housingTarget, which
  * the plan strip shows. When rent starts hitting the ledger the category
