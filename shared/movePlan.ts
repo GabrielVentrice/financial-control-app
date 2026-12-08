@@ -25,8 +25,8 @@ export interface PlanMilestone {
 /**
  * The cash curve of the plan.
  *
- * Recurring income only: no bonus, no 13º, no money from the vehicle cota and
- * no course refund. From January it adds R$ 3.500/month, which is R$ 11.000 of
+ * Recurring income only: no bonus, no 13º and no money from the vehicle
+ * cota. From January it adds R$ 3.500/month, which is R$ 11.000 of
  * income minus a month that stays inside the budget (~R$ 7.483, including the
  * R$ 1.500 of rent paid today). It assumes the vehicle cota is
  * cancelled, so its R$ 1.178,97 boleto is out. June already has ~R$ 10.000 of move-in costs
@@ -77,7 +77,7 @@ export interface PlanTask {
  * The open moves, in the order they unblock each other.
  *
  * Deliberately short. A checklist of twenty items is a checklist nobody reads;
- * these four are the ones where doing nothing costs real money every month.
+ * these three are the ones where doing nothing costs real money every month.
  */
 export const PLAN_TASKS: PlanTask[] = [
   {
@@ -86,12 +86,6 @@ export const PLAN_TASKS: PlanTask[] = [
     detail:
       'Grupo AF292, cota 0261-00, por escrito e com protocolo. A curva conta com o fim do boleto ' +
       'de R$ 1.178,97 e com nenhum dinheiro de volta. A cota de imóvel (I398) não entra nisso.',
-    dueMonth: '2026-12',
-  },
-  {
-    id: 'reembolso-curso',
-    title: 'Cobrar o reembolso de 50% do curso',
-    detail: 'US$ 862,50 ≈ R$ 4.933. Não está em nenhuma projeção — quando entrar, é folga por cima.',
     dueMonth: '2026-12',
   },
   {
